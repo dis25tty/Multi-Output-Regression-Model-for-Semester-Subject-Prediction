@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CodeSangram | Overview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="top-nav">
+        <a class="brand" href="/">CodeSangram</a>
+        <nav>
+          <a class="active" href="/">Overview</a>
+          <a href="/students">Students</a>
+        </nav>
+      </header>
+
+      <section class="hero-block card">
+        <div>
+          <p class="eyebrow">Academic Analytics</p>
+          <h1>Model-based Semester Projection Dashboard</h1>
+          <p class="muted-text">
+            View institute-wide trends, weak topic concentration, and projected Sem 2 outcomes.
+          </p>
+        </div>
+        <div class="quality-box">
+          <h3>Model Quality Snapshot</h3>
+          <p class="muted-text compact">
+            MAE <strong>{{ metrics.mae_overall }}</strong> • R2 <strong>{{ metrics.r2_overall }}</strong>
+          </p>
+          <p class="muted-text compact">Trained on {{ metrics.training_rows + metrics.test_rows }} synthetic rows.</p>
+        </div>
+      </section>
+
+      <section class="kpi-grid">
+        <article class="kpi-card card"><span>Total Students</span><strong id="kpi-students">{{ student_count }}</strong></article>
+        <article class="kpi-card card"><span>Total Records</span><strong id="kpi-records">--</strong></article>
+        <article class="kpi-card card"><span>Avg Sem 1 Score</span><strong id="kpi-sem1">--</strong></article>
+        <article class="kpi-card card"><span>Avg Projected Sem 2</span><strong id="kpi-sem2">--</strong></article>
+        <article class="kpi-card card"><span>Needs Attention</span><strong id="kpi-attention">--</strong></article>
+      </section>
+
+      <p id="overview-status" class="ui-message info">Loading analytics...</p>
+
+      <section class="grid-2">
+        <article class="card chart-card">
+          <div class="section-head">
+            <h2>Sem 1 vs Projected Sem 2 by Subject</h2>
+            <span class="chip">Estimated Outcome</span>
+          </div>
+          <canvas id="overall-prediction-chart" height="120"></canvas>
+        </article>
+        <article class="card chart-card">
+          <div class="section-head">
+            <h2>Direction Split</h2>
+            <span class="chip">Projection Trend</span>
+          </div>
+          <canvas id="direction-chart" height="120"></canvas>
+        </article>
+      </section>
+
+      <section class="grid-2">
+        <article class="card chart-card">
+          <div class="section-head">
+            <h2>Most Frequent Weak Topics (Overall)</h2>
+            <span class="chip">Intervention Priority</span>
+          </div>
+          <canvas id="overall-weak-topics-chart" height="140"></canvas>
+        </article>
+        <article class="card">
+          <div class="section-head">
+            <h2>Weak Topic Ranking</h2>
+            <span class="chip">Top 10</span>
+          </div>
+          <ol id="weak-topic-ranking" class="rank-list"></ol>
+        </article>
+      </section>
+
+      <section class="card disclaimer-card">
+        <h3>Projection Disclaimer</h3>
+        <p class="muted-text">
+          Projected Sem 2 values are model-based estimates from current Sem 1 inputs and should be
+          interpreted with teacher judgment, attendance context, and qualitative performance signals.
+        </p>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='overview.js') }}"></script>
+  </body>
+</html>

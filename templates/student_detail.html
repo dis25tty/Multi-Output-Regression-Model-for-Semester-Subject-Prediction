@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CodeSangram | Student Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <main class="page-shell" data-roll-no="{{ roll_no }}">
+      <header class="top-nav">
+        <a class="brand" href="/">CodeSangram</a>
+        <nav>
+          <a href="/">Overview</a>
+          <a href="/students">Students</a>
+        </nav>
+      </header>
+
+      <section class="card profile-header">
+        <div>
+          <p class="eyebrow">Student Profile</p>
+          <h1 id="student-title">Loading...</h1>
+          <p id="student-meta" class="muted-text"></p>
+        </div>
+        <div class="profile-header-actions">
+          <span id="status-badge" class="chip">--</span>
+          <a href="/students" class="outline-link">Back to Students</a>
+        </div>
+      </section>
+
+      <section class="card disclaimer-card compact-disclaimer">
+        <p class="muted-text">
+          Projected Sem 2 values below are <strong>model-based projections</strong> (estimated outcomes), not final grades.
+        </p>
+      </section>
+
+      <p id="detail-status" class="ui-message info">Loading student profile...</p>
+
+      <section class="detail-layout">
+        <article class="stack-grid">
+          <section class="card summary-card">
+            <div class="section-head">
+              <h2>Performance Snapshot</h2>
+              <span class="chip">Latest Record</span>
+            </div>
+            <div class="summary-grid">
+              <article><span>Sem 1 Average</span><strong id="sem1-percent">--</strong></article>
+              <article><span>Projected Sem 2 Avg</span><strong id="sem2-percent">--</strong></article>
+              <article><span>Total Delta</span><strong id="delta-total">--</strong></article>
+              <article><span>Direction</span><strong id="trend-direction">--</strong></article>
+              <article><span>Entries Logged</span><strong id="entries-logged">--</strong></article>
+              <article><span>Projected Sem 2 Total</span><strong id="sem2-total">--</strong></article>
+            </div>
+          </section>
+
+          <section class="grid-2">
+            <article class="card metric-card">
+              <div class="section-head">
+                <h3>Latest Sem 1 Marks</h3>
+                <span class="chip chip-soft">Actual Values</span>
+              </div>
+              <div id="latest-sem1-grid" class="score-grid"></div>
+            </article>
+            <article class="card metric-card">
+              <div class="section-head">
+                <h3>Projected Sem 2 Marks</h3>
+                <span class="chip chip-alert">Model Projection</span>
+              </div>
+              <div id="latest-pred-grid" class="score-grid"></div>
+            </article>
+          </section>
+
+          <section class="grid-2">
+            <article class="card">
+              <div class="section-head">
+                <h3>Strong Topics</h3>
+                <span class="chip chip-success">Strength Areas</span>
+              </div>
+              <div id="strong-topics-block" class="topic-block"></div>
+            </article>
+            <article class="card">
+              <div class="section-head">
+                <h3>Weak Topics</h3>
+                <span class="chip chip-danger">Needs Attention</span>
+              </div>
+              <div id="weak-topics-block" class="topic-block"></div>
+            </article>
+          </section>
+
+          <section class="grid-2">
+            <article class="card">
+              <div class="section-head">
+                <h3>Recommendations</h3>
+                <span class="chip">Action List</span>
+              </div>
+              <ul id="recommendations" class="compact-list"></ul>
+            </article>
+            <article class="card">
+              <div class="section-head">
+                <h3>Improvement Notes</h3>
+                <span class="chip">Mentor Context</span>
+              </div>
+              <p id="notes-content" class="muted-text">--</p>
+            </article>
+          </section>
+
+          <section class="grid-2">
+            <article class="card chart-card">
+              <div class="section-head">
+                <h3>Subject-wise Actual vs Projected</h3>
+                <span class="chip">Estimated Outcome</span>
+              </div>
+              <canvas id="student-prediction-chart" height="120"></canvas>
+            </article>
+            <article class="card chart-card">
+              <div class="section-head">
+                <h3>Weak Topic Frequency</h3>
+                <span class="chip">Topic Risk</span>
+              </div>
+              <canvas id="student-weak-topics-chart" height="120"></canvas>
+            </article>
+          </section>
+
+          <section class="card chart-card">
+            <div class="section-head">
+              <h3>Semester Trend (Total Scores)</h3>
+              <span class="chip">Progress Timeline</span>
+            </div>
+            <canvas id="student-trend-chart" height="110"></canvas>
+          </section>
+        </article>
+
+        <aside class="card form-card">
+          <div class="section-head">
+            <h2 id="form-title">Add Semester Record</h2>
+            <span class="chip">Edit Supported</span>
+          </div>
+
+          <form id="entry-form">
+            <div class="form-grid form-grid-2">
+              <label>
+                Roll Number
+                <input type="text" id="form-roll-no" name="roll_no" readonly required />
+              </label>
+              <label>
+                Student Name
+                <input type="text" name="name" required />
+              </label>
+            </div>
+
+            <div class="form-grid form-grid-2">
+              <label>
+                Mathematics
+                <input type="number" name="sem1_math" min="0" max="100" required />
+              </label>
+              <label>
+                Science
+                <input type="number" name="sem1_science" min="0" max="100" required />
+              </label>
+              <label>
+                English
+                <input type="number" name="sem1_english" min="0" max="100" required />
+              </label>
+              <label>
+                Social Science
+                <input type="number" name="sem1_social_science" min="0" max="100" required />
+              </label>
+              <label>
+                Computer Science
+                <input type="number" name="sem1_computer_science" min="0" max="100" required />
+              </label>
+              <label>
+                Hindi
+                <input type="number" name="sem1_hindi" min="0" max="100" required />
+              </label>
+            </div>
+
+            <p class="field-note">Select subject-wise strong and weak topics.</p>
+            <div id="subject-matrix" class="subject-matrix"></div>
+
+            <label>
+              Improvement Notes
+              <textarea name="improvement_notes" id="improvement-notes" placeholder="Optional notes for academic context"></textarea>
+            </label>
+
+            <div class="action-row">
+              <button id="save-btn" class="primary-btn" type="submit">Save Record</button>
+              <button id="cancel-edit-btn" class="ghost-btn hidden" type="button">Cancel Edit</button>
+            </div>
+            <p id="form-state" class="ui-message hidden"></p>
+          </form>
+        </aside>
+      </section>
+
+      <section class="card history-card">
+        <div class="section-head">
+          <h2>Semester History</h2>
+          <span class="chip">Actual + Projection</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Sem 1 Math</th>
+              <th>Sem 1 Sci</th>
+              <th>Sem 1 Eng</th>
+              <th>Sem 1 SST</th>
+              <th>Sem 1 CS</th>
+              <th>Sem 1 Hindi</th>
+              <th>Projected Math</th>
+              <th>Projected Sci</th>
+              <th>Projected Eng</th>
+              <th>Projected SST</th>
+              <th>Projected CS</th>
+              <th>Projected Hindi</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="history-body"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='student_detail.js') }}"></script>
+  </body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CodeSangram | Students</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="top-nav">
+        <a class="brand" href="/">CodeSangram</a>
+        <nav>
+          <a href="/">Overview</a>
+          <a class="active" href="/students">Students</a>
+        </nav>
+      </header>
+
+      <section class="card students-hero">
+        <div>
+          <p class="eyebrow">Student Registry</p>
+          <h1>Search Students and Create Profiles</h1>
+          <p class="muted-text">Create a student with initial Sem 1 records, topic strengths/weaknesses, and notes.</p>
+        </div>
+        <div class="students-actions">
+          <label>
+            Search name or roll number
+            <input id="student-search" type="text" placeholder="Try CS101 or Aarav" />
+          </label>
+          <button id="toggle-add-student" class="primary-btn" type="button">Add Student</button>
+        </div>
+      </section>
+
+      <p id="students-status" class="ui-message hidden"></p>
+
+      <section class="students-layout">
+        <article id="add-student-panel" class="card add-student-panel hidden">
+          <div class="section-head">
+            <h2>Add New Student</h2>
+            <span class="chip">Quick Onboarding</span>
+          </div>
+
+          <form id="add-student-form">
+            <h3 class="form-subtitle">Student Info</h3>
+            <div class="form-grid form-grid-2">
+              <label>
+                Roll Number
+                <input name="roll_no" type="text" placeholder="CS101" required />
+              </label>
+              <label>
+                Full Name
+                <input name="name" type="text" placeholder="Aarav Sharma" required />
+              </label>
+            </div>
+
+            <h3 class="form-subtitle">Sem 1 Marks</h3>
+            <div class="form-grid form-grid-3">
+              <label>
+                Mathematics
+                <input name="sem1_math" type="number" min="0" max="100" value="74" required />
+              </label>
+              <label>
+                Science
+                <input name="sem1_science" type="number" min="0" max="100" value="72" required />
+              </label>
+              <label>
+                English
+                <input name="sem1_english" type="number" min="0" max="100" value="76" required />
+              </label>
+              <label>
+                Social Science
+                <input name="sem1_social_science" type="number" min="0" max="100" value="70" required />
+              </label>
+              <label>
+                Computer Science
+                <input name="sem1_computer_science" type="number" min="0" max="100" value="80" required />
+              </label>
+              <label>
+                Hindi
+                <input name="sem1_hindi" type="number" min="0" max="100" value="68" required />
+              </label>
+            </div>
+
+            <h3 class="form-subtitle">Topic Profile</h3>
+            <p class="field-note">Select strong and weak topics by subject (Ctrl/Cmd + click for multi-select).</p>
+            <div id="add-subject-matrix" class="subject-matrix"></div>
+
+            <label>
+              Improvement Notes
+              <textarea name="improvement_notes" placeholder="Optional observations from mentoring/assessment"></textarea>
+            </label>
+
+            <div class="action-row">
+              <button id="create-student-btn" class="primary-btn" type="submit">Create and Open Profile</button>
+            </div>
+            <p id="add-student-status" class="ui-message hidden"></p>
+          </form>
+        </article>
+
+        <article class="card">
+          <div class="section-head">
+            <h2>Student List</h2>
+            <span id="students-count-chip" class="chip">0 students</span>
+          </div>
+          <div id="students-loading" class="empty-state">Loading students...</div>
+          <div id="students-empty" class="empty-state hidden">No students found for this search.</div>
+          <div id="students-list" class="student-list"></div>
+        </article>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='students.js') }}"></script>
+  </body>
+</html>
